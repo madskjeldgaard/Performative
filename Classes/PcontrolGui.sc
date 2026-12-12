@@ -235,11 +235,14 @@ PcontrolGui {
     pcontrolChanged { | what, args |
         var key;
 
+            "something changed: %, %".format(what, args).postln;
         case
         { what == \set } {
             key = args[0];
             args.pairsDo { | paramKey, val |
+                    "Checking param: %, %".format(paramKey, val).postln;
                 if(paramViews[paramKey].notNil, {
+                    "Parameter changed: %, %".format(paramKey, val).postln;
                     this.parameterChanged(paramKey, val)
                 })
             }
@@ -528,9 +531,10 @@ PcontrolGui {
         pcontrol.params.keys.asArray.sort.do { |key|
             var param = pcontrol.params[key].param;
             var spec = param.spec;
+            var isExcluded = this.paramPresentInArray(key, excluded);
 
             // Skip excluded parameters
-            if(this.paramPresentInArray(key, excluded).not, {
+            if(isExcluded.not, {
                 var paramView, controls;
 
                 // Create view using param.asView
@@ -542,7 +546,8 @@ PcontrolGui {
                 );
 
                 // Extract controls from the view
-                controls = paramView.getProperty(\paramControls);
+                controls = paramView[\controls];
+
                 if(controls.notNil) {
                     paramViews.put(key, controls);
                 };

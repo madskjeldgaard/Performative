@@ -95,6 +95,7 @@ Pcontrol [] {
 
         if(params[key].notNil, {
             params[key].set(value);
+            this.changed(\set, [key, value]);
         }, {
             if(func.notNil, {
                 "%%: param % not found".format(this.class.name,if(this.class == Pctrldef, {"(%)".format(this.key)}),  key).warn;
@@ -121,7 +122,7 @@ Pcontrol [] {
         if(value.notNil, {
         if(params[key].notNil, {
             params[key].map(value);
-            this.changed(key, [key, value]);
+            this.changed(\set, [key, value]);
         }, {
             if(func.notNil, {
                 "%%: param % not found".format(this.class.name,if(this.class == Pctrldef, {"(%)".format(this.key)}),  key).warn;
@@ -288,7 +289,7 @@ Pcontrol [] {
                 if (params[key].notNil) {
                     params[key].source = preset[key][\value];
                     params[key].param.spec = preset[key][\spec];
-                    this.changed(key, [key, preset[key][\value]]);
+                    this.changed(\set, [key, preset[key][\value]]);
                 };
             };
             currentPresetName = name;
@@ -398,7 +399,7 @@ Pcontrol [] {
             if(params[key].notNil, {
                 "randomizing param %".format(key).postln;
                 params[key].randomize();
-                this.changed(key, [key, params[key].source]);
+                this.changed(\set, [key, params[key].source]);
 
             }, {
                 "%: param % not found".format(this.class.name, key).warn;
@@ -417,9 +418,13 @@ Pcontrol [] {
             if(exceptionSet.asArray.contains(key).not, {
                 "randomizing param %".format(key).postln;
                 params[key].randomize();
-                this.changed(key, [key, params[key].source]);
+                this.changed(\set, [key, params[key].source]);
             })
         }
+    }
+
+    trace{
+        patternProxy.trace()
     }
 }
 
