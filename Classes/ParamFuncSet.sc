@@ -90,20 +90,25 @@ ParamFuncSet[]{
     }
 
     add { |key, func, controlspec|
-        var newFunc, currentValue;
-        if(params[key].notNil) {
-            this.remove(key);
-        };
+        var isValid = key.notNil && func.notNil && controlspec.notNil;
+        isValid.if({
+            var newFunc, currentValue;
+            if(params[key].notNil) {
+                this.remove(key);
+            };
 
-        newFunc = ParamFunc.new(func, controlspec)
-        .changeCallback_({ this.changed });
+            newFunc = ParamFunc.new(func, controlspec)
+            .changeCallback_({ this.changed });
 
-        params.put(key, newFunc);
+            params.put(key, newFunc);
 
-        // C Paramfunc
-        newFunc.set(newFunc.value);
+            // C Paramfunc
+            newFunc.set(newFunc.value);
 
-        this.changed();
+            this.changed();
+        }, {
+            "%: Parameter cannot be added. One of the arguments are nil: key: %, func: %, spec: %".format(key, func, controlspec).error;
+        })
     }
 
     remove { |key|
@@ -112,8 +117,13 @@ ParamFuncSet[]{
         this.changed();
     }
 
-    at { |key|
-        ^params[key];
+    at {|key|
+        ^if(this.exists(key), {
+            params[key]
+        }, {
+            "%: Param % does not exist".format(this.class.name, key).error;
+            nil
+        })
     }
 
     // Randomize  except the keys in except
