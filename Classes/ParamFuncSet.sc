@@ -89,6 +89,34 @@ ParamFuncSet[]{
         }
     }
 
+    // Take a param from a Pcontrol
+    /*
+
+    Pctrldef(\ok, { Pbind()}).addParam(\yo, 0.5, \uni.asSpec);
+    p = ParamFuncSet.new();
+
+    p.inheritPparam(Pctrldef(\ok), \yo)
+
+    p.params
+
+    p.set(\yo, 0.1)
+
+    */
+    inheritPparam{|pcontrol, paramKey|
+        var pParams = pcontrol.params;
+        var exists = pParams[paramKey].notNil;
+
+        if(exists, {
+            var param = pParams[paramKey];
+            var spec = param.spec;
+
+            this.add(paramKey, {|val| pcontrol.set(paramKey, val) }, spec)
+        }, {
+            "Can't find param % in %".format(paramKey, pcontrol).error
+        })
+
+    }
+
     add { |key, func, controlspec|
         var isValid = key.notNil && func.notNil && controlspec.notNil;
         isValid.if({
