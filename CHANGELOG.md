@@ -1,3 +1,17 @@
+## [0.2.1] - 2026-12-12
+
+### 🚀 Features
+
+- Allow force-applying a value to a paramfunc
+- Add .exists to ParamFuncSet
+
+### 🐛 Bug Fixes
+
+- Move copy functionality from Pctrldef to Pcontrol (parent class)
+- Copy broken for Pcontrol/Pctrldef after refactor
+- Improve error reporting in ArrayedSpec for mapping errors
+- GUI for ParamFunc and Pcontrol not in sync
+- Check validity of param before adding
 ## [0.2.0] - 2026-07-15
 
 ### 🚀 Features
