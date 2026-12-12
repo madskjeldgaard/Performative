@@ -336,6 +336,48 @@ ParamFuncSet[]{
     }
 }
 
+ParamGroups [] {
+    var <groups;
+
+    *new{
+        ^super.new().init()
+    }
+
+    init{
+        groups = IdentityDictionary.new();
+    }
+
+    at{|key|
+        ^groups.at(key)
+    }
+
+    add{|key|
+        var new = ParamFuncSet[];
+        groups.put(key, new);
+    }
+
+    asView{|title|
+        var groupButtons = groups.collect{|paramset, key|
+            Button.new()
+                .states_([
+                    [key, Color.black, Color.white]
+                ])
+                .action_({|obj|
+                    paramset.gui
+                })
+        }.asArray;
+        var layout;
+
+        if(title.notNil, {
+            groupButtons = [StaticText.new().string_(title)]  ++ groupButtons;
+        });
+
+        layout = VLayout(*groupButtons);
+
+        ^layout
+    }
+}
+
 ParamsDef : ParamFuncSet {
     var <key;
     classvar <>all;
