@@ -235,14 +235,11 @@ PcontrolGui {
     pcontrolChanged { | what, args |
         var key;
 
-            "something changed: %, %".format(what, args).postln;
         case
         { what == \set } {
             key = args[0];
             args.pairsDo { | paramKey, val |
-                    "Checking param: %, %".format(paramKey, val).postln;
                 if(paramViews[paramKey].notNil, {
-                    "Parameter changed: %, %".format(paramKey, val).postln;
                     this.parameterChanged(paramKey, val)
                 })
             }
