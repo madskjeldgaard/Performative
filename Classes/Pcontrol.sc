@@ -411,7 +411,6 @@ Pcontrol [] {
         this.randomize(*params.keys.asArray);
     }
 
-    // FIXME: Not working
     randomizeAllExcept{|...exceptions|
         var exceptionSet = exceptions.asSet;
         params.keysDo{|key|
